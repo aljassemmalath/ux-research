@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep UX Research - Learning Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--bg2:#161616;--bg3:#1e1e1e;--bg4:#252525;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#e8e6e0;--text2:#9e9b93;--text3:#5c5a55;--acc:#c8a96e;--acc2:#7dba9a;--acc3:#8bb4d4;--acc4:#d4847a;--acc5:#b89ee0;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+.shell{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:268px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 0 40px}
+.sidebar-header{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.mod-label{font-size:10px;font-weight:500;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;margin-bottom:4px}
+.sidebar-header h2{font-size:14px;font-weight:500;color:var(--acc);line-height:1.4}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:6px;margin:0 20px 16px;transition:all 0.15s;font-family:var(--mono)}
+.back-btn:hover{color:var(--acc);border-color:rgba(200,169,110,0.3)}
+.nav-section{padding:6px 12px 2px}
+.nav-section-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:0 8px;margin-bottom:2px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text2);transition:all 0.15s;text-decoration:none;line-height:1.3}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--bg4);color:var(--acc)}
+.nav-num{font-family:var(--mono);font-size:10px;color:var(--text3);min-width:18px;flex-shrink:0}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto}
+.content{max-width:840px;padding:48px 52px 80px}
+
+/* TOPIC sections */
+.topic{display:none}.topic.active{display:block}
+
+/* HERO */
+.topic-hero{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.topic-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.topic-tag::before{content:'';display:block;width:20px;height:1px;background:var(--acc)}
+.topic-title{font-size:26px;font-weight:300;color:var(--text);line-height:1.25;margin-bottom:10px;letter-spacing:-0.02em}
+.topic-title strong{font-weight:600;color:var(--acc)}
+.topic-lead{font-size:15px;color:var(--text2);line-height:1.75;max-width:640px}
+
+/* Prose */
+p{color:var(--text2);margin-bottom:14px;line-height:1.8}
+p:last-child{margin-bottom:0}
+h3{font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin:28px 0 12px}
+h3:first-child{margin-top:0}
+h4{font-size:14px;font-weight:500;color:var(--text);margin:20px 0 8px}
+strong{color:var(--text);font-weight:500}
+em{color:var(--acc);font-style:italic}
+code{font-family:var(--mono);font-size:12px;background:var(--bg3);padding:1px 6px;border-radius:4px;color:var(--acc3)}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px}
+.card p{margin-bottom:0;font-size:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.col-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.col-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.col-label.gold{color:var(--acc)}.col-label.green{color:var(--acc2)}.col-label.blue{color:var(--acc3)}.col-label.red{color:var(--acc4)}.col-label.purple{color:var(--acc5)}
+.col-card p{font-size:13px;margin-bottom:6px;line-height:1.6}
+
+/* Callouts */
+.callout{border-left:2px solid;padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;background:var(--bg2)}
+.callout.gold{border-color:var(--acc)}.callout.blue{border-color:var(--acc3)}.callout.green{border-color:var(--acc2)}.callout.red{border-color:var(--acc4)}.callout.purple{border-color:var(--acc5)}
+.callout-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.callout.gold .callout-label{color:var(--acc)}.callout.blue .callout-label{color:var(--acc3)}.callout.green .callout-label{color:var(--acc2)}.callout.red .callout-label{color:var(--acc4)}.callout.purple .callout-label{color:var(--acc5)}
+.callout p{font-size:14px;margin-bottom:8px}.callout p:last-child{margin-bottom:0}
+
+/* Lists */
+ul,ol{padding-left:18px;margin-bottom:14px}
+li{color:var(--text2);font-size:14px;margin-bottom:6px;line-height:1.65}
+li strong{color:var(--text)}
+ul:last-child,ol:last-child{margin-bottom:0}
+
+/* Step list */
+.step-list{list-style:none;padding:0;margin:14px 0}
+.step-list li{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.step-list li:last-child{border-bottom:none}
+.step-num{font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;min-width:28px;text-align:center}
+.step-text{font-size:14px;color:var(--text2);line-height:1.65}
+.step-text strong{color:var(--text)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+.tbl th{background:var(--bg3);color:var(--text2);font-weight:500;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.6}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{color:var(--text);font-weight:500}
+
+/* Heuristic cards */
+.heuristic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.h-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden}
+.h-num{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--border2);position:absolute;top:10px;right:14px;line-height:1}
+.h-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.h-plain{font-size:12px;color:var(--acc);margin-bottom:8px;font-style:italic}
+.h-body{font-size:12.5px;color:var(--text2);line-height:1.6}
+
+/* Interview Q section */
+.iq-section{background:var(--bg2);border:1px solid rgba(200,169,110,0.15);border-radius:10px;padding:22px 24px;margin-top:32px}
+.iq-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.iq-icon{font-size:18px}
+.iq-title{font-size:13px;font-weight:500;color:var(--acc);letter-spacing:0.04em}
+.iq-block{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.iq-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.iq-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px}
+.iq-hint{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* Do/Don't */
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.do-card{background:rgba(125,186,154,0.06);border:1px solid rgba(125,186,154,0.2);border-radius:8px;padding:14px 16px}
+.dont-card{background:rgba(212,132,122,0.06);border:1px solid rgba(212,132,122,0.2);border-radius:8px;padding:14px 16px}
+.do-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--acc2);margin-bottom:8px}
+.dont-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--acc4);margin-bottom:8px}
+.do-card p,.dont-card p{font-size:13px;margin-bottom:0}
+
+/* Stage diagram */
+.stage-flow{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.stage-item{display:flex;gap:14px;align-items:flex-start;position:relative}
+.stage-item:not(:last-child)::after{content:'';position:absolute;left:16px;top:36px;width:1px;height:20px;background:var(--border2)}
+.stage-circle{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--acc);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--acc);flex-shrink:0;background:rgba(200,169,110,0.08)}
+.stage-body{padding:4px 0 20px}
+.stage-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.stage-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.stage-example{font-size:12px;color:var(--acc3);margin-top:4px;font-style:italic}
+
+/* Note box */
+.note{background:var(--bg3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--text2);border-left:2px solid var(--text3)}
+
+/* Nav arrows */
+.topic-nav{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--border)}
+.nav-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-family:var(--sans);font-size:13px;cursor:pointer;transition:all 0.15s;text-decoration:none}
+.nav-btn:hover{border-color:var(--acc);color:var(--acc)}
+.nav-btn:disabled{opacity:0.2;cursor:default;pointer-events:none}
+.progress-bar{display:flex;gap:3px;align-items:center}
+.progress-dot{width:4px;height:4px;border-radius:50%;background:var(--border2);transition:background 0.2s}
+.progress-dot.active{background:var(--acc);width:16px;border-radius:2px}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+
+@media(max-width:900px){.two-col,.three-col,.do-dont,.heuristic-grid{grid-template-columns:1fr}.content{padding:32px 28px 60px}.sidebar{width:220px}}
+@media(max-width:660px){.sidebar{display:none}.content{padding:28px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="mod-label">Deep Learning</div>
+    <h2>UX Research Guide</h2>
+  </div>
+  <a class="back-btn" href="../index.html">← All modules</a>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Foundations</div>
+    <a class="nav-item active" onclick="go(0)"><span class="nav-num">01</span>UX Reasearch Foundations</a>
+    <a class="nav-item" onclick="go(1)"><span class="nav-num">02</span>The UX process cycle</a>
+    <a class="nav-item" onclick="go(2)"><span class="nav-num">03</span>Prototyping strategy</a>
+    <a class="nav-item" onclick="go(3)"><span class="nav-num">04</span>Sketching as a UX tool</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Mental Models</div>
+    <a class="nav-item" onclick="go(4)"><span class="nav-num">05</span>7 stages of action</a>
+    <a class="nav-item" onclick="go(5)"><span class="nav-num">06</span>Visual design & perception</a>
+    <a class="nav-item" onclick="go(6)"><span class="nav-num">07</span>Nielsen's heuristics</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Research Methods</div>
+    <a class="nav-item" onclick="go(7)"><span class="nav-num">08</span>User needs assessment</a>
+    <a class="nav-item" onclick="go(8)"><span class="nav-num">09</span>Qualitative vs quantitative</a>
+    <a class="nav-item" onclick="go(9)"><span class="nav-num">10</span>Semi-structured interviews</a>
+    <a class="nav-item" onclick="go(10)"><span class="nav-num">11</span>Interview protocol design</a>
+    <a class="nav-item" onclick="go(11)"><span class="nav-num">12</span>Interviewing best practices</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Observation & Analysis</div>
+    <a class="nav-item" onclick="go(12)"><span class="nav-num">13</span>Observing users</a>
+    <a class="nav-item" onclick="go(13)"><span class="nav-num">14</span>Extracting data & affinity notes</a>
+    <a class="nav-item" onclick="go(14)"><span class="nav-num">15</span>Affinity walls & analysis</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Usability Testing</div>
+    <a class="nav-item" onclick="go(15)"><span class="nav-num">16</span>What user testing really is</a>
+    <a class="nav-item" onclick="go(16)"><span class="nav-num">17</span>Recruiting participants</a>
+    <a class="nav-item" onclick="go(17)"><span class="nav-num">18</span>Designing good tasks</a>
+    <a class="nav-item" onclick="go(18)"><span class="nav-num">19</span>Think-aloud protocol</a>
+    <a class="nav-item" onclick="go(19)"><span class="nav-num">20</span>Moderating & questionnaires</a>
+    <a class="nav-item" onclick="go(20)"><span class="nav-num">21</span>Recording & logging sessions</a>
+    <a class="nav-item" onclick="go(21)"><span class="nav-num">22</span>Analysis & reporting</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+<div class="content">
+
+<!-- ═══ T0 - UX BEYOND USABILITY ═══ -->
+<div class="topic active" id="t0">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 01 - Foundations</div>
+    <h1 class="topic-title">User Experience<br><strong>Research</strong></h1>
+    <p class="topic-lead">A product can be easy to use and still fail. Usability is only one part of the user experience. People also care about whether a product is useful, enjoyable, and meets their needs. Understanding the different dimensions of UX helps you look beyond usability and evaluate products more effectively.</p>
+  </div>
+
+  <h3>The four dimensions</h3>
+  <p>When you evaluate a product's user experience, usability is only one part. Good UX requires all four of these to work together:</p>
+
+  <div class="heuristic-grid">
+    <div class="h-card">
+      <div class="h-num">01</div>
+      <div class="h-name">Value</div>
+      <div class="h-plain">Does it solve a real problem?</div>
+      <div class="h-body">A product can be beautiful and easy to use - but if it does not actually help people accomplish something meaningful, they will not use it. Value comes first. Ask: Is this feature better than what users currently do? Is it worth their time?</div>
+    </div>
+    <div class="h-card">
+      <div class="h-num">02</div>
+      <div class="h-name">Usability</div>
+      <div class="h-plain">Can people actually use it?</div>
+      <div class="h-body">A valuable feature becomes useless if people cannot figure out how to use it. Usability is about whether users can complete important tasks without unnecessary confusion, errors, or steps.</div>
+    </div>
+    <div class="h-card">
+      <div class="h-num">03</div>
+      <div class="h-name">Desirability</div>
+      <div class="h-plain">Do people enjoy using it?</div>
+      <div class="h-body">When two products offer similar functionality, people often choose the one that feels better. Desirability is about whether the experience is pleasant, modern, and trustworthy - whether it creates positive emotions.</div>
+    </div>
+    <div class="h-card">
+      <div class="h-num">04</div>
+      <div class="h-name">Adoptability</div>
+      <div class="h-plain">How easy is it to get started?</div>
+      <div class="h-body">Every extra step between a user and receiving value increases the chance they will abandon. Adoptability is about removing friction from onboarding - making it as easy as possible to begin using the product successfully.</div>
+    </div>
+  </div>
+
+  <h3>Applying all four during research</h3>
+  <table class="tbl">
+    <thead><tr><th>Dimension</th><th>During discovery - ask</th><th>During evaluation - ask</th></tr></thead>
+    <tbody>
+      <tr><td>Value</td><td>What do users actually need?</td><td>Does the design solve those needs?</td></tr>
+      <tr><td>Usability</td><td>How do users do it today?</td><td>Can they complete tasks successfully?</td></tr>
+      <tr><td>Desirability</td><td>What do users like or dislike?</td><td>Is the design appealing and enjoyable?</td></tr>
+      <tr><td>Adoptability</td><td>How do users find and start new products?</td><td>Can users easily begin using the product?</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Design is problem solving, not decoration</h3>
+  <p>Many people assume design means making things look good. The reality is different. Design is creating a solution to a problem. Before designing any screen, you need to understand:</p>
+  <ul>
+    <li>What problem exists and who experiences it</li>
+    <li>Why the problem happens</li>
+    <li>What success would actually look like</li>
+  </ul>
+
+  <div class="callout gold">
+    <div class="callout-label">The core designer's mindset</div>
+    <p>The best UX designers spend significant time understanding the problem before they start designing solutions. If you rush to solutions without understanding the problem deeply, you will solve the wrong thing with great craft.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you decide whether a product has good UX?"</div>
+      <div class="iq-hint">Go beyond "is it easy to use." Talk about the four dimensions - a product needs to be valuable, usable, desirable, and easy to start using. Give an example of a product that is usable but fails on value, or one that is valuable but fails on adoptability.</div>
+    </div>
+    <div class="iq-block">
+      <div class="iq-q">"What is the difference between UX and UI design?"</div>
+      <div class="iq-hint">UI is about the visual and interactive layer. UX is about the entire experience - including understanding user needs, designing flows, testing assumptions, and evaluating whether the product actually works for people. Design is problem solving, not visual craft alone.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" disabled>← Previous</button>
+    <div class="progress-bar" id="pb0"></div>
+    <button class="nav-btn" onclick="go(1)">The UX process →</button>
+  </div>
+</div>
+
+<!-- ═══ T1 - UX PROCESS CYCLE ═══ -->
+<div class="topic" id="t1">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 02 - Foundations</div>
+    <h1 class="topic-title">The UX<br><strong>process cycle</strong></h1>
+    <p class="topic-lead">UX work is not a straight line. It is a repeating cycle of understanding, creating, testing, and learning. Large products are never designed correctly on the first try.</p>
+  </div>
+
+  <h3>The six steps</h3>
+  <ol class="step-list">
+    <li><span class="step-num">1</span><div class="step-text"><strong>Understand the problem</strong> - Research users, workflows, business goals, and technical constraints. Deliverables at this stage include research findings, personas, user stories, requirements, and journey maps.</div></li>
+    <li><span class="step-num">2</span><div class="step-text"><strong>Generate solutions</strong> - Explore many possible ideas before committing to one. Activities include brainstorming, sketching, workshops, and storyboarding. Focus on quantity before quality at this stage.</div></li>
+    <li><span class="step-num">3</span><div class="step-text"><strong>Select the best directions</strong> - Evaluate ideas against user needs, business goals, technical constraints, and UX best practices. Not every idea survives this filter.</div></li>
+    <li><span class="step-num">4</span><div class="step-text"><strong>Build prototypes</strong> - Turn selected ideas into something tangible. This could be wireframes, clickable prototypes, service blueprints, or interactive flows - depending on what question you are trying to answer.</div></li>
+    <li><span class="step-num">5</span><div class="step-text"><strong>Evaluate</strong> - Test with users, stakeholders, or UX experts. Look for confusion, errors, missing requirements, and new opportunities. What you learn here feeds back into the next cycle.</div></li>
+    <li><span class="step-num">6</span><div class="step-text"><strong>Repeat</strong> - Large-scale products require many iterations. Research → Design → Prototype → Test → Learn → Repeat.</div></li>
+  </ol>
+
+  <h3>Understanding human behavior</h3>
+  <p>Good UX depends on understanding how people actually think. Five areas matter most:</p>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-label blue">Perception</div>
+      <p>Can users notice the important information? Putting something on a screen does not guarantee it will be seen.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label gold">Attention</div>
+      <p>What attracts their focus? People scan - they do not read everything. Design must guide their attention deliberately.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">Memory</div>
+      <p>Can they remember how the system works? The less users have to remember between steps, the better the experience.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label purple">Decision making</div>
+      <p>Can they confidently choose the next action? Too many options or unclear choices create friction and hesitation.</p>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <div class="callout-label">Senior designer mindset</div>
+    <p>In large-scale projects, the strongest designers spend less time making screens beautiful and more time asking: Are we solving the right problem? Can users complete critical tasks? What assumptions still need validation? Never fall in love with a solution. Fall in love with understanding the problem.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(0)">← UX beyond usability</button>
+    <div class="progress-bar" id="pb1"></div>
+    <button class="nav-btn" onclick="go(2)">Prototyping strategy →</button>
+  </div>
+</div>
+
+<!-- ═══ T2 - PROTOTYPING ═══ -->
+<div class="topic" id="t2">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 03 - Foundations</div>
+    <h1 class="topic-title">Prototyping<br><strong>strategy</strong></h1>
+    <p class="topic-lead">A prototype is any representation of a design before the final product exists. Its purpose is not to look finished - it is to answer a specific question as cheaply as possible.</p>
+  </div>
+
+  <h3>The three fidelity levels</h3>
+  <div class="three-col">
+    <div class="col-card">
+      <div class="col-label gold">Low fidelity</div>
+      <p><strong>Used early.</strong> Focus on functionality, user flows, and information structure. Ignore visual design, colors, and branding. Examples: paper sketches, whiteboard flows, basic wireframes. Goal: confirm you're solving the right problem.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Mid fidelity</div>
+      <p><strong>Used after core concepts are validated.</strong> Focus on layout, navigation, screen organization, and basic interactions. Still avoid final visual design. Goal: validate structure and usability.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">High fidelity</div>
+      <p><strong>Used later.</strong> Focus on realistic UI, branding, animations, and detailed interactions with realistic content. Goal: validate the actual experience before development.</p>
+    </div>
+  </div>
+
+  <h3>The economic rule of prototyping</h3>
+  <p>Use the <em>simplest prototype that answers your current question</em>. Building something more expensive than necessary wastes time and creates premature commitment to a direction that has not been validated.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Question to answer</th><th>Right prototype</th></tr></thead>
+    <tbody>
+      <tr><td>Do users understand the workflow?</td><td>Sketch</td></tr>
+      <tr><td>Can users complete the task?</td><td>Wireframe</td></tr>
+      <tr><td>Does the interaction feel right?</td><td>Clickable prototype</td></tr>
+      <tr><td>Does the final UI feel trustworthy?</td><td>High-fidelity prototype</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout red">
+    <div class="callout-label">A common mistake in larger projects</div>
+    <p>Investing too heavily in an unvalidated idea causes wasted time, wasted budget, and team attachment to weak solutions. Low-fidelity work keeps teams flexible. As Bill Moggridge noted: rough prototypes invite more honest feedback because they do not look finished.</p>
+  </div>
+
+  <h3>Sketching vs prototyping - what is the difference?</h3>
+  <table class="tbl">
+    <thead><tr><th>Sketching</th><th>Prototyping</th></tr></thead>
+    <tbody>
+      <tr><td>Explore ideas</td><td>Test ideas</td></tr>
+      <tr><td>Raise questions</td><td>Answer questions</td></tr>
+      <tr><td>Generate options</td><td>Reduce options</td></tr>
+      <tr><td>Broad thinking</td><td>Focused thinking</td></tr>
+      <tr><td>Fast and rough</td><td>More specific</td></tr>
+    </tbody>
+  </table>
+  <p>Think of sketching as expansion - you are opening up possibilities. Prototyping is narrowing - you are closing in on what works.</p>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"When would you skip wireframes and go straight to high-fidelity?"</div>
+      <div class="iq-hint">When the question you need to answer is about visual experience or emotional response rather than structure. Also when the design system already defines the patterns and the structural question has already been validated. The key is always: use the simplest thing that answers your current question.</div>
+    </div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you decide what fidelity to prototype at?"</div>
+      <div class="iq-hint">Match fidelity to the question. If you need to know whether users understand the overall flow, a sketch is enough. If you need to know whether a specific interaction feels natural, you need a clickable prototype. Never build expensive prototypes for questions that cheaper prototypes can answer.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(1)">← UX process cycle</button>
+    <div class="progress-bar" id="pb2"></div>
+    <button class="nav-btn" onclick="go(3)">Sketching as a UX tool →</button>
+  </div>
+</div>
+
+<!-- ═══ T3 - SKETCHING ═══ -->
+<div class="topic" id="t3">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 04 - Foundations</div>
+    <h1 class="topic-title">Sketching as<br><strong>a UX tool</strong></h1>
+    <p class="topic-lead">Sketches are not art. They are thinking. Fast, cheap, disposable, and easy to modify - sketching is one of the most powerful tools in a designer's practice.</p>
+  </div>
+
+  <h3>What sketches are for</h3>
+  <p>Their purpose is not to communicate a final design. Their purpose is to think through ideas quickly and cheaply before committing to anything. A sketch you can throw away in 5 minutes is more valuable than a polished design that took 3 days - if the sketch reveals that the direction is wrong.</p>
+
+  <h3>What you should sketch</h3>
+  <div class="three-col">
+    <div class="col-card">
+      <div class="col-label red">The problem</div>
+      <p>Show: pain points, user frustrations, current workflows. Sketching the problem helps you understand it more deeply before jumping to solutions.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label gold">The solution</div>
+      <p>Show: future workflows, new experiences. How might the experience be different? Multiple sketches of different approaches.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">The system</div>
+      <p>Show: screens, navigation, key interactions. How do the pieces connect? What does the user journey look like across multiple steps?</p>
+    </div>
+  </div>
+
+  <h3>Sketching rules</h3>
+  <div class="card">
+    <div class="card-title">Quantity over quality</div>
+    <p>Do not create one perfect sketch. Create 10, 20, or 50 ideas and then choose the strongest ones. The goal at the sketching stage is to explore the possibility space, not to commit to a single direction.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Stay rough on purpose</div>
+    <p>Avoid colors, pixel perfection, and detailed UI. Those details come later. If your sketch looks too polished, people will hesitate to challenge it - and the feedback you need is that challenge.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Drawing skill does not matter</div>
+    <p>UX sketching is communication, not art. Simple boxes and arrows are enough. If someone can understand your idea from the sketch, the sketch worked.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(2)">← Prototyping strategy</button>
+    <div class="progress-bar" id="pb3"></div>
+    <button class="nav-btn" onclick="go(4)">7 stages of action →</button>
+  </div>
+</div>
+
+<!-- ═══ T4 - 7 STAGES OF ACTION ═══ -->
+<div class="topic" id="t4">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 05 - Mental Models</div>
+    <h1 class="topic-title">Don Norman's<br><strong>7 stages of action</strong></h1>
+    <p class="topic-lead">One of the most useful mental models in UX. It explains exactly where users get stuck - not just that they failed, but at which specific stage the failure happened.</p>
+  </div>
+
+  <h3>The seven stages</h3>
+  <div class="stage-flow">
+    <div class="stage-item">
+      <div class="stage-circle">1</div>
+      <div class="stage-body">
+        <div class="stage-name">Form a goal</div>
+        <div class="stage-desc">The user decides what they want to achieve. If users do not understand what the product can help them accomplish, they fail here before taking a single action.</div>
+        <div class="stage-example">Example: "I want to buy this book."</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">2</div>
+      <div class="stage-body">
+        <div class="stage-name">Form an intention</div>
+        <div class="stage-desc">The user decides how they will try to achieve the goal. Failure here looks like confusion about which step to take next, or unclear workflows.</div>
+        <div class="stage-example">Example: "I'll search for it."</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">3</div>
+      <div class="stage-body">
+        <div class="stage-name">Choose an action</div>
+        <div class="stage-desc">The user tries to find the specific action that will carry out their intention. Failure here looks like hidden buttons, poor navigation, or weak visual hierarchy.</div>
+        <div class="stage-example">Example: Click the search field.</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">4</div>
+      <div class="stage-body">
+        <div class="stage-name">Perform the action</div>
+        <div class="stage-desc">The user actually executes the action. Failure here looks like complex forms, tiny click targets, or difficult interactions.</div>
+        <div class="stage-example">Example: Type the book title and submit.</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">5</div>
+      <div class="stage-body">
+        <div class="stage-name">Notice what happened</div>
+        <div class="stage-desc">The user perceives the system's response. Failure here looks like weak notifications, invisible loading states, or subtle status updates the user does not see.</div>
+        <div class="stage-example">Example: Search results appear.</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">6</div>
+      <div class="stage-body">
+        <div class="stage-name">Understand what happened</div>
+        <div class="stage-desc">The user interprets the system's response. Failure here looks like ambiguous messages, technical language, or confusing icons.</div>
+        <div class="stage-example">Example: "The book I'm looking for is in the results."</div>
+      </div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">7</div>
+      <div class="stage-body">
+        <div class="stage-name">Evaluate success</div>
+        <div class="stage-desc">The user decides whether they achieved their goal. Failure here looks like missing confirmation messages, unclear completion states, and no success indicators.</div>
+        <div class="stage-example">Example: "Great, I'm closer to buying it."</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Why this matters for your work</h3>
+  <p>When users fail, the failure almost always happens at a specific stage. Instead of saying "the page is confusing" - which tells the team nothing actionable - you can say which stage broke down and exactly what to fix.</p>
+
+  <div class="do-dont">
+    <div class="dont-card">
+      <div class="dont-label">Vague finding (not useful)</div>
+      <p>❌ "User cannot submit expense report."</p>
+    </div>
+    <div class="do-card">
+      <div class="do-label">Stage-specific finding (useful)</div>
+      <p>✅ "User cannot find the Submit button." (Stage 3: Action Selection)<br><br>✅ "User submits but doesn't realize it worked." (Stage 7: Evaluation)</p>
+    </div>
+  </div>
+
+  <h3>Using the model during user testing</h3>
+  <p>When observing users, do not only record success rate, time on task, and error count. Also record which stage the breakdown occurred at. This reveals problems that metrics alone cannot uncover.</p>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you diagnose where a usability problem is happening?"</div>
+      <div class="iq-hint">Describe Don Norman's 7 stages. Explain that when users fail, you ask which specific stage broke down - was it that they did not notice the feedback (stage 5), did not understand it (stage 6), or could not tell whether they succeeded (stage 7)? This precision makes design fixes much more targeted.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(3)">← Sketching</button>
+    <div class="progress-bar" id="pb4"></div>
+    <button class="nav-btn" onclick="go(5)">Visual design & perception →</button>
+  </div>
+</div>
+
+<!-- ═══ T5 - VISUAL DESIGN & PERCEPTION ═══ -->
+<div class="topic" id="t5">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 06 - Mental Models</div>
+    <h1 class="topic-title">Visual design<br><strong>& perception</strong></h1>
+    <p class="topic-lead">Putting information on a screen does not mean users will see it. Visual design is the practice of deliberately guiding where users look and in what order.</p>
+  </div>
+
+  <h3>Key visual design principles</h3>
+
+  <div class="card">
+    <div class="card-title">Users do not see everything</div>
+    <p>The first and most important thing to internalize: just because you designed something to be on the screen does not mean users will notice it. Always ask "did users actually see this?" - and design so they do not have to.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Make important actions obvious</div>
+    <p>Critical actions need to be visible, clear, and easy to identify. Never hide important functionality in menus, tooltips, or secondary areas if users need to take that action regularly. The question to ask: can a first-time user find this within 5 seconds?</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Use visual hierarchy to guide attention</div>
+    <p>Guide attention using size, contrast, position, and spacing. Users naturally scan screens in patterns - your job is to align what is visually prominent with what is most important for their task. If everything looks equally important, nothing is important.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Use "pop-out" effects carefully</div>
+    <p>Color contrast, motion, large elements, and unusual shapes naturally attract attention. Use them only for content that genuinely deserves attention. If you use pop-out effects for too many things, they cancel each other out - and nothing gets the attention you intended.</p>
+  </div>
+
+  <h3>Gestalt principles - how people group things visually</h3>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-label gold">Proximity</div>
+      <p>Items close together appear related. Group related information physically close to each other. Separate unrelated information with space.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Similarity</div>
+      <p>Items that look similar appear connected. Use consistent visual treatment for items that belong to the same category or perform the same type of action.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">Containment</div>
+      <p>Items inside the same visual boundary feel grouped. Cards and panels use this - content inside a box feels like it belongs together.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label purple">Continuation</div>
+      <p>People follow visual lines and flows naturally. Use this to guide users through a sequence without needing explicit instruction.</p>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <div class="callout-label">Why this matters practically</div>
+    <p>These principles improve scanability, navigation clarity, and understanding - without requiring users to think. Good visual design applies them automatically. Poor visual design violates them without realizing it, producing screens that "feel confusing" even when the content is technically correct.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(4)">← 7 stages of action</button>
+    <div class="progress-bar" id="pb5"></div>
+    <button class="nav-btn" onclick="go(6)">Nielsen's heuristics →</button>
+  </div>
+</div>
+
+<!-- ═══ T6 - NIELSEN'S HEURISTICS ═══ -->
+<div class="topic" id="t6">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 07 - Mental Models</div>
+    <h1 class="topic-title">Nielsen's<br><strong>heuristics</strong></h1>
+    <p class="topic-lead">These are not just academic principles. They are practical design checks for real products - especially for large-scale platforms where users complete important tasks, make mistakes, and need support.</p>
+  </div>
+
+  <h3>The 6 heuristics most relevant to enterprise and government products</h3>
+
+  <div class="card">
+    <div class="card-title">1 - Visibility of system status</div>
+    <p>Always keep users informed about what is happening. Users should never wonder: did my click work? Is the system loading? Did my file save? Good visibility means immediate feedback after actions, loading states for long processes, and disabled buttons when actions are unavailable. Loading time rule: under 0.1 sec → no indicator. 0.1–1 sec → usually no indicator. 1–10 sec → show a loading state. Over 10 sec → run in background and show progress.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2 - Match between system and the real world</div>
+    <p>Speak the user's language, not the developer's language. Avoid technical terms. "Error: Node not found" → "We couldn't find that page." Follow real-world workflows - interfaces should match how people naturally perform tasks. Use familiar metaphors (shopping cart, folder, trash bin) that help users predict behavior without training.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">3 - User control and freedom</div>
+    <p>People make mistakes. Design systems that make recovery easy. Always provide a way out - Cancel, Back, Close, Stop. Undo is one of the most valuable UX features - it allows users to explore without fear of permanent mistakes. Also support Redo, because users sometimes undo by accident.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">6 - Recognition over recall</div>
+    <p>Show users what they can do instead of expecting them to remember it. Menus, toolbars, visible actions, and dropdown options are all recognition-based. Command-line interfaces are recall-based - and they create high memory burden. In enterprise products, provide saved filters, suggested filters, and recent searches so users do not have to remember their own settings.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">7 - Flexibility and efficiency of use</div>
+    <p>Support both beginners and experts. New users need guidance. Experienced users need speed. Accelerators (keyboard shortcuts, quick actions, bulk operations) help expert users work faster without requiring beginners to know them immediately. In enterprise tools, saving a few seconds per task can save thousands of hours across an organization.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">8 - Aesthetic and minimalist design</div>
+    <p>Every extra piece of information on a screen competes for attention. Remove anything that is not helping the user complete their current task. A dashboard showing 50 metrics at once is usually worse than 5 key metrics with clear hierarchy and drill-down capability. Ask for every element: Is this information necessary? Does it help users make a decision right now?</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">9 - Help users recover from errors</div>
+    <p>When errors happen, explain what happened, why it happened, and how to fix it. Formula: Problem + Reason + Solution. "We couldn't upload your file because it exceeds the 20MB limit. Please choose a smaller file." Never use codes like "Error #204" - users learn nothing from those.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">10 - Help and documentation</div>
+    <p>The best interface needs little help. But complex systems still require it. Make help searchable. Organize it around user tasks, not system features. Provide step-by-step instructions. Show contextual help exactly where users need it - tooltips, inline guidance, question-mark icons - rather than sending them to a separate help center.</p>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">When to use heuristics in your work</div>
+    <p>These are most powerful during design reviews, audits, usability testing, and product redesigns - because they help you identify usability issues before users encounter them. You do not need users to apply heuristics. One experienced designer walking through a product with these 10 principles will find 60–80% of major usability issues in 2–4 hours.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"Can you walk me through a heuristic evaluation you conducted?"</div>
+      <div class="iq-hint">Pick a real product you have used. Walk through 3–4 heuristics and describe a specific violation you found, how severe it was, and what you would recommend fixing. Being specific - naming the heuristic, naming the screen, describing the issue - is what shows real experience.</div>
+    </div>
+    <div class="iq-block">
+      <div class="iq-q">"Which heuristic do you think is most often violated in enterprise products?"</div>
+      <div class="iq-hint">A strong answer often points to heuristic 2 (real world match - systems use technical language instead of user language) or heuristic 9 (error recovery - errors appear as codes or vague messages that give users no path forward). Have a specific example ready.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(5)">← Visual design & perception</button>
+    <div class="progress-bar" id="pb6"></div>
+    <button class="nav-btn" onclick="go(7)">User needs assessment →</button>
+  </div>
+</div>
+
+<!-- ═══ T7 - USER NEEDS ASSESSMENT ═══ -->
+<div class="topic" id="t7">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 08 - Research Methods</div>
+    <h1 class="topic-title">User needs<br><strong>assessment</strong></h1>
+    <p class="topic-lead">A user needs assessment is how you discover what people actually need from a product - not what you assume they need, and not just the features they ask for.</p>
+  </div>
+
+  <h3>What it covers</h3>
+  <p>A user needs assessment tries to understand:</p>
+  <ul>
+    <li>Why people use a product</li>
+    <li>How they actually use it (which is often different from how it was designed to be used)</li>
+    <li>What they like and dislike</li>
+    <li>What frustrates them</li>
+    <li>What they wish the product could do</li>
+  </ul>
+
+  <div class="callout blue">
+    <div class="callout-label">An important example</div>
+    <p>A vending machine might work perfectly. But users might still want: mobile payment, a cup or napkin, faster refunds, or customer support when something goes wrong. These are real user needs that are completely invisible from looking at the interface alone. That is why you need to talk to users - not just evaluate the product.</p>
+  </div>
+
+  <h3>When to conduct one</h3>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-label gold">Before designing a new product</div>
+      <p>To understand potential users before any design decisions are made. This prevents building the wrong thing from the start.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Before redesigning an existing product</div>
+      <p>To discover what problems exist and where the biggest opportunities for improvement are - based on real user experience, not stakeholder assumptions.</p>
+    </div>
+  </div>
+
+  <h3>User needs are broader than "needs"</h3>
+  <p>Do not limit your thinking to strictly functional needs. User needs can also include:</p>
+  <ul>
+    <li><strong>Wants</strong> - things they desire but would not describe as essential</li>
+    <li><strong>Preferences</strong> - how they prefer to work, even when alternatives exist</li>
+    <li><strong>Habits</strong> - established patterns of behavior that the product needs to fit</li>
+    <li><strong>Expectations</strong> - what they assume should happen based on past experience</li>
+    <li><strong>Quirks</strong> - individual behaviors that reveal deeper underlying needs</li>
+  </ul>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(6)">← Nielsen's heuristics</button>
+    <div class="progress-bar" id="pb7"></div>
+    <button class="nav-btn" onclick="go(8)">Qualitative vs quantitative →</button>
+  </div>
+</div>
+
+<!-- ═══ T8 - QUAL VS QUANT ═══ -->
+<div class="topic" id="t8">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 09 - Research Methods</div>
+    <h1 class="topic-title">Qualitative vs<br><strong>quantitative research</strong></h1>
+    <p class="topic-lead">These two types of research answer completely different questions. Mixing them up is one of the most common mistakes in UX research practice.</p>
+  </div>
+
+  <h3>The easy way to remember the difference</h3>
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="do-label">Qualitative = Why</div>
+      <p>Experiences, behaviors, opinions, motivations, and context. Answers questions about how people feel and why they do things.</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-label">Quantitative = How much</div>
+      <p>Percentages, statistics, measurements, and patterns at scale. Answers questions about how many users do something.</p>
+    </div>
+  </div>
+
+  <h3>What qualitative research does well</h3>
+  <ul>
+    <li><strong>Rich detail</strong> - provides deep, nuanced understanding of user experience</li>
+    <li><strong>Unexpected insights</strong> - finds things researchers did not anticipate</li>
+    <li><strong>Generates ideas</strong> - reveals new features and opportunities</li>
+    <li><strong>Explains behavior</strong> - shows why people act the way they do</li>
+  </ul>
+
+  <h3>What qualitative research cannot do</h3>
+  <p>Qualitative research is <em>not</em> suitable for:</p>
+  <ul>
+    <li>Measuring percentages - "what percentage of users use Feature X?"</li>
+    <li>Proving that Feature A increases sales by 20%</li>
+    <li>Large-scale statistical analysis</li>
+    <li>Proving cause and effect</li>
+  </ul>
+  <p>Those questions require quantitative research - surveys, analytics, A/B tests.</p>
+
+  <h3>Common methods</h3>
+  <table class="tbl">
+    <thead><tr><th>Qualitative</th><th>Quantitative</th></tr></thead>
+    <tbody>
+      <tr><td>Interviews</td><td>Surveys</td></tr>
+      <tr><td>User observation</td><td>Analytics</td></tr>
+      <tr><td>Affinity diagramming</td><td>A/B testing</td></tr>
+      <tr><td>Think-aloud sessions</td><td>Task completion rates</td></tr>
+      <tr><td>Contextual inquiry</td><td>Error rate tracking</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout gold">
+    <div class="callout-label">The golden rule</div>
+    <p>If you want to know WHY users behave a certain way → use qualitative research.<br>If you want to know HOW MANY users behave a certain way → use quantitative research.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"When would you use a survey instead of an interview?"</div>
+      <div class="iq-hint">When you need to reach a large number of people to find patterns or measure something numerically. When you already know what questions to ask and need to confirm how widely something is true. Interviews are for discovery - understanding what and why. Surveys are for validation - measuring how much and how many.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(7)">← User needs assessment</button>
+    <div class="progress-bar" id="pb8"></div>
+    <button class="nav-btn" onclick="go(9)">Semi-structured interviews →</button>
+  </div>
+</div>
+
+<!-- ═══ T9 - SEMI-STRUCTURED INTERVIEWS ═══ -->
+<div class="topic" id="t9">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 10 - Research Methods</div>
+    <h1 class="topic-title">Semi-structured<br><strong>interviews</strong></h1>
+    <p class="topic-lead">The most common interview format in UX research. Planned enough to be consistent. Flexible enough to follow what matters.</p>
+  </div>
+
+  <h3>What makes it "semi-structured"</h3>
+  <p>You have a guide with planned questions - but you do not follow it rigidly like a script. You are ready to go off-script when a participant says something unexpected and interesting. The goal is to discover things you did not anticipate, not just confirm what you already thought.</p>
+
+  <h3>Types of interviews</h3>
+  <div class="three-col">
+    <div class="col-card">
+      <div class="col-label red">Structured</div>
+      <p>Like a survey. Fixed questions. Little flexibility. Good when you need consistency across many interviews, but produces shallow data.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label gold">Semi-structured</div>
+      <p>Planned questions with flexible discussion. Most common in UX research. Balances consistency with the ability to explore unexpected directions.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">Unstructured</div>
+      <p>Free conversation with minimal planning. Can produce deep unexpected insights but is hard to replicate and analyze consistently.</p>
+    </div>
+  </div>
+
+  <h3>Choosing the right participants</h3>
+  <ul>
+    <li>Interview current users or potential users of the product</li>
+    <li>Choose typical representatives of the target audience</li>
+    <li>Avoid extreme users unless you are specifically studying edge cases</li>
+    <li>Choose a comfortable location, ideally where users normally perform the relevant activity</li>
+  </ul>
+
+  <div class="callout green">
+    <div class="callout-label">On choosing context</div>
+    <p>Where and when you conduct the interview matters. An interview conducted at someone's actual workstation while they use the product reveals different - and often more accurate - information than an interview conducted in a meeting room away from the context of real work.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(8)">← Qualitative vs quantitative</button>
+    <div class="progress-bar" id="pb9"></div>
+    <button class="nav-btn" onclick="go(10)">Interview protocol design →</button>
+  </div>
+</div>
+
+<!-- ═══ T10 - INTERVIEW PROTOCOL ═══ -->
+<div class="topic" id="t10">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 11 - Research Methods</div>
+    <h1 class="topic-title">Interview<br><strong>protocol design</strong></h1>
+    <p class="topic-lead">An interview protocol is your roadmap for the session. It keeps you focused, consistent, and prepared - while leaving room for the unexpected conversations that often produce the best insights.</p>
+  </div>
+
+  <h3>The five components</h3>
+  <ol class="step-list">
+    <li><span class="step-num">1</span><div class="step-text"><strong>Overarching question</strong> - The most important concept. The main question the entire interview is trying to answer. Every interview question you ask should support this goal. Example: "How can project managers collaborate more efficiently in remote teams?"</div></li>
+    <li><span class="step-num">2</span><div class="step-text"><strong>Introduction</strong> - Who you are, why you're conducting the interview, how long it will take, what will happen, confidentiality and voluntary participation, and permission to record. This sets trust and comfort before any real questions begin.</div></li>
+    <li><span class="step-num">3</span><div class="step-text"><strong>Main interview</strong> - Start with warm-up questions (easy, helps participants relax), then move to core questions (open-ended, exploratory, related to the overarching question). Recommended: 6–10 core questions for a 1-hour interview.</div></li>
+    <li><span class="step-num">4</span><div class="step-text"><strong>Observation component</strong> - Ask users to perform real tasks using think-aloud protocol: "Please tell me what you're thinking as you complete this task." This reveals usability issues that conversation alone cannot surface.</div></li>
+    <li><span class="step-num">5</span><div class="step-text"><strong>Conclusion</strong> - Ask if they want to add anything. Explain next steps. Provide your contact information. Thank them genuinely.</div></li>
+  </ol>
+
+  <h3>Writing good questions</h3>
+  <div class="do-dont">
+    <div class="do-card">
+      <div class="do-label">Strong question types</div>
+      <p>✅ "Tell me about the last time you submitted an expense report."<br><br>✅ "What challenges did you encounter?"<br><br>✅ "Why did you choose that approach?"<br><br>✅ "How did you solve it?"</p>
+    </div>
+    <div class="dont-card">
+      <div class="dont-label">Weak question types</div>
+      <p>❌ "Do you like Feature X?" (yes/no)<br><br>❌ "Did you prefer Option A over Option B?" (leading)<br><br>❌ "Why didn't you use Feature Z?" (judgmental)<br><br>❌ "What do you normally do?" (vague generalization)</p>
+    </div>
+  </div>
+
+  <h3>Question design rules</h3>
+  <ul>
+    <li><strong>Ask for specific experiences</strong> - "Tell me about the last time you did X" produces more accurate information than "What do you normally do?" People often generalize inaccurately when describing habits.</li>
+    <li><strong>Avoid leading questions</strong> - Questions that suggest an expected answer bias the response. "Did it confuse you?" versus "What did you notice at that step?"</li>
+    <li><strong>Never make participants feel judged</strong> - "Why didn't you use Feature Z?" implies they made a mistake. "How did you approach that problem?" invites an honest answer.</li>
+    <li><strong>Put sensitive questions near the end</strong> - Trust has been established by then, and participants are more comfortable giving honest answers.</li>
+    <li><strong>Prepare follow-up prompts for each core question</strong> - "What was difficult? How did you solve it? Who was involved? What tools did you use?"</li>
+  </ul>
+
+  <div class="callout blue">
+    <div class="callout-label">Memorize the flow, not the script</div>
+    <p>Do not read questions mechanically from a page. Your goal is a natural conversation where the participant feels comfortable and engaged. The protocol is a guide, not a teleprompter. Know it well enough that you can focus on listening - not reading.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you write interview questions that get honest answers?"</div>
+      <div class="iq-hint">Ask about specific past experiences rather than hypothetical preferences or general habits. "Tell me about the last time you did X" produces more honest, detailed, and accurate data than "What do you usually do?" or "Would you prefer if we added Y?" People construct accurate memories of specific events. They often confabulate when describing general habits.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(9)">← Semi-structured interviews</button>
+    <div class="progress-bar" id="pb10"></div>
+    <button class="nav-btn" onclick="go(11)">Interviewing best practices →</button>
+  </div>
+</div>
+
+<!-- ═══ T11 - INTERVIEWING BEST PRACTICES ═══ -->
+<div class="topic" id="t11">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 12 - Research Methods</div>
+    <h1 class="topic-title">Interviewing<br><strong>best practices</strong></h1>
+    <p class="topic-lead">Interviewing is both a science and an art. The science is the protocol and question design. The art is listening, building rapport, and following what matters - even when it is not in your guide.</p>
+  </div>
+
+  <h3>Before the session</h3>
+  <ul>
+    <li>Prepare and review your interview guide</li>
+    <li>Understand the research objective clearly enough to explain it in one sentence</li>
+    <li>Learn the flow well enough that you do not need to constantly look at your notes during the session</li>
+  </ul>
+
+  <h3>During the session - what matters most</h3>
+
+  <div class="card">
+    <div class="card-title">Listen more than you talk</div>
+    <p>Many researchers focus so much on asking the next question that they stop paying attention to the answer. Listen carefully. Let participants finish their thoughts. Do not interrupt. Notice emotional reactions. Pay attention to what surprises you. People often reveal their most valuable insights after their first answer - give them space to continue.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Follow interesting threads</div>
+    <p>Your interview guide is a safety net, not a checklist. When a participant says something unexpected, ask follow-up questions. Sometimes a single unexpected topic generates more valuable insights than the rest of the interview combined. For larger projects, these unexpected discussions often uncover process inefficiencies, workarounds, and organizational constraints.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Observe beyond words</div>
+    <p>Pay attention to what participants do not explicitly say. Multiple monitors may indicate complex workflows. Sticky notes may reveal information users cannot easily find in the system. Constant switching between apps may highlight integration problems. Observation often reveals problems that users have become so accustomed to that they no longer notice them.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Take notes even if you are recording</div>
+    <p>Recordings do not capture emotional reactions, body language, or environmental context. Notes should capture: key findings (short summaries of important points), observations (things recordings miss), and follow-up ideas (questions or themes worth exploring in later sessions). Review your notes immediately after the session - many valuable details are easiest to remember in the first few minutes after the interview.</p>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">The core principle</div>
+    <p>A successful UX interview is not about asking every planned question. It is about understanding how people actually experience their work, their challenges, and the product you are designing. The interview guide helps you start the conversation - curiosity, listening, and adaptability are what produce the most valuable insights.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(10)">← Interview protocol design</button>
+    <div class="progress-bar" id="pb11"></div>
+    <button class="nav-btn" onclick="go(12)">Observing users →</button>
+  </div>
+</div>
+
+<!-- ═══ T12 - OBSERVING USERS ═══ -->
+<div class="topic" id="t12">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 13 - Observation & Analysis</div>
+    <h1 class="topic-title">Observing<br><strong>users</strong></h1>
+    <p class="topic-lead">Interviews tell you what users say. Observation shows you what users actually do. The gap between these two is often where the most important design insights live.</p>
+  </div>
+
+  <h3>Start before the session even begins</h3>
+  <p>Pay attention to the user's environment - not just the product or screen:</p>
+  <ul>
+    <li>Their workspace setup and number of devices</li>
+    <li>Tools they rely on (and which ones they have open)</li>
+    <li>Physical surroundings, interruptions, and distractions</li>
+    <li>Team structure and communication patterns</li>
+  </ul>
+  <p>A user working with three monitors, multiple laptops, sticky notes everywhere, and several communication apps open is working very differently from someone using a single laptop in a quiet office. These environmental clues often reveal requirements that users never mention explicitly.</p>
+
+  <h3>Use the think-aloud method</h3>
+  <p>Ask users to perform real tasks and explain their thoughts while working. Encourage them to describe: what they are trying to do, why they clicked something, what they expect to happen, and what confuses them.</p>
+
+  <div class="note">Helpful prompts: "What are you doing now?" / "What are you thinking?" / "What are you looking for?" / "Why did you choose that option?" - Use these to keep the narration going without leading.</div>
+
+  <h3>Watch for signals of friction</h3>
+  <div class="three-col">
+    <div class="col-card">
+      <div class="col-label gold">Pauses</div>
+      <p>A pause often means confusion, uncertainty, or decision-making effort. Note every pause and what screen or step the user was on.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label red">Repeated actions</div>
+      <p>Repeatedly scrolling, refreshing, or clicking the same area usually indicates a usability issue - the user is not getting the response they expect.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Detours</div>
+      <p>Users leaving the product to search Google, check email, or open a spreadsheet often signals missing functionality or poor information architecture.</p>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <div class="callout-label">The most valuable observations</div>
+    <p>The most valuable observations are usually the unexpected ones - when a user does something you did not anticipate. Example: a user reaches checkout and opens a new tab to search for promo codes before continuing. This reveals a real user need that may not have been considered during design. Never assume you know why users behave a certain way. Ask.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(11)">← Interviewing best practices</button>
+    <div class="progress-bar" id="pb12"></div>
+    <button class="nav-btn" onclick="go(13)">Extracting data & affinity notes →</button>
+  </div>
+</div>
+
+<!-- ═══ T13 - EXTRACTING DATA ═══ -->
+<div class="topic" id="t13">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 14 - Observation & Analysis</div>
+    <h1 class="topic-title">Extracting data<br><strong>& affinity notes</strong></h1>
+    <p class="topic-lead">Raw notes from research sessions are not findings. Findings emerge when you organize, group, and synthesize what you collected. This is where the real analytical work happens.</p>
+  </div>
+
+  <h3>Start analysis quickly</h3>
+  <p>Review sessions within 24–48 hours while details are still fresh. Go through notes, recordings, screenshots, and observation logs. The longer you wait, the more context you lose - and context is often what makes a piece of data meaningful.</p>
+
+  <h3>What are affinity notes?</h3>
+  <p>Affinity notes are small pieces of research data - one idea per note. Think of them as the building blocks for later analysis. They can contain any of these types of content:</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-label blue">Facts</div>
+      <p>Objective information. Example: "User checks project status three times per day."</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label gold">Quotes</div>
+      <p>Direct statements from participants. Example: "I never trust the notification system."</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">Observations</div>
+      <p>Things you noticed. Example: "User repeatedly switched between Slack and Jira while completing the task."</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label purple">Interpretations</div>
+      <p>Insights or hypotheses. Example: "Users rely on manual verification because they do not trust automated updates."</p>
+    </div>
+  </div>
+
+  <h3>Rules for good affinity notes</h3>
+  <ul>
+    <li><strong>One idea per note</strong> - If a note contains multiple observations, split it. A note that says "user struggles with filtering and also wants PDF exports" is two notes.</li>
+    <li><strong>Stand alone</strong> - Anyone reading the note later should understand it without additional context.</li>
+    <li><strong>Be concrete</strong> - "User had problems" is bad. "User spent two minutes searching for the export button" is good.</li>
+    <li><strong>Stay short</strong> - Capture the insight, not the entire conversation.</li>
+  </ul>
+
+  <h3>How many notes should you create?</h3>
+  <p>A useful rule: roughly 1 note per minute of interview. For a 60-minute session, expect 40–80 notes, with around 60 being a good target. If you only have 15–20 notes from an hour-long interview, you probably missed important details.</p>
+
+  <div class="callout blue">
+    <div class="callout-label">Also capture patterns as they emerge</div>
+    <p>Do not only record individual observations. Document repeated themes (multiple users struggle during final checkout), contradictions (users say they trust the system but manually verify every result), and root causes (missing feedback causes uncertainty throughout the workflow). These insights often become the foundation for design recommendations.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(12)">← Observing users</button>
+    <div class="progress-bar" id="pb13"></div>
+    <button class="nav-btn" onclick="go(14)">Affinity walls & analysis →</button>
+  </div>
+</div>
+
+<!-- ═══ T14 - AFFINITY WALLS ═══ -->
+<div class="topic" id="t14">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 15 - Observation & Analysis</div>
+    <h1 class="topic-title">Affinity walls<br><strong>& qualitative analysis</strong></h1>
+    <p class="topic-lead">The challenge in qualitative research is not collecting data. It is making sense of it. An affinity wall is a structured way to move from raw observations to design-ready insights.</p>
+  </div>
+
+  <h3>The goal of qualitative analysis</h3>
+  <p>Moving from raw data to actionable direction looks like this:</p>
+  <div class="stage-flow">
+    <div class="stage-item">
+      <div class="stage-circle">→</div>
+      <div class="stage-body"><div class="stage-name">Raw data</div><div class="stage-desc">User quotes, observations, support tickets, field notes</div></div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">→</div>
+      <div class="stage-body"><div class="stage-name">Patterns</div><div class="stage-desc">Repeated behaviors and problems across multiple sessions</div></div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">→</div>
+      <div class="stage-body"><div class="stage-name">Insights</div><div class="stage-desc">What users actually need (not just what they said)</div></div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-circle">→</div>
+      <div class="stage-body"><div class="stage-name">Design opportunities</div><div class="stage-desc">What should be improved and how</div></div>
+    </div>
+  </div>
+
+  <h3>How to build an affinity wall - step by step</h3>
+  <ol class="step-list">
+    <li><span class="step-num">1</span><div class="step-text"><strong>Put all notes together.</strong> Gather notes from interviews, usability tests, observations, and support data. At this stage everything looks messy. That is normal.</div></li>
+    <li><span class="step-num">2</span><div class="step-text"><strong>Start grouping similar notes.</strong> Move notes around and look for things that seem related. Cluster by underlying problem, not by keyword. "I can't find it," "I kept searching," and "It took too long" may all belong together even though the words are different.</div></li>
+    <li><span class="step-num">3</span><div class="step-text"><strong>Name each cluster.</strong> Create a summary that describes the underlying problem - not just what users said. Weak: "Users talk about settings." Better: "Important account controls are difficult to discover." The better summary points toward a design problem.</div></li>
+    <li><span class="step-num">4</span><div class="step-text"><strong>Create higher-level themes.</strong> Group related clusters together. "Can't find settings," "Can't find notifications," and "Can't find profile options" all group into: "Navigation and information architecture make key features difficult to locate."</div></li>
+  </ol>
+
+  <h3>Common mistakes in affinity analysis</h3>
+  <div class="card">
+    <div class="card-title">Organizing by feature instead of user need</div>
+    <p>Bad: "Dashboard comments," "Settings comments," "Reports comments." Better: "Difficulty finding information," "Lack of system feedback," "Workflow interruptions." Focus on the problem, not the screen.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Writing vague themes</div>
+    <p>Bad: "Users have issues." Good: "Users cannot determine whether actions were completed successfully." Specific insights lead to better design decisions.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Jumping to solutions too early</div>
+    <p>Do not start with "We need a new button." Start with "Users don't understand whether the action succeeded." Understand the problem before proposing solutions. Solutions proposed before the problem is clear are almost always wrong.</p>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">The takeaway</div>
+    <p>The quality of your research is often determined not by how many interviews you conduct - but by how well you uncover the patterns hidden inside the data. Great UX researchers do not just listen to users. They observe behavior, capture context, and transform raw conversations into actionable insights.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you synthesize findings from multiple research sessions?"</div>
+      <div class="iq-hint">Describe affinity mapping. Create one note per observation, group by underlying problem (not surface keywords), name each cluster with a specific insight, then group clusters into higher-level themes. The key is moving from individual observations to patterns across multiple participants - individual observations are not findings. Patterns across participants are.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(13)">← Extracting data</button>
+    <div class="progress-bar" id="pb14"></div>
+    <button class="nav-btn" onclick="go(15)">What user testing really is →</button>
+  </div>
+</div>
+
+<!-- ═══ T15 - WHAT USER TESTING IS ═══ -->
+<div class="topic" id="t15">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 16 - Usability Testing</div>
+    <h1 class="topic-title">What user testing<br><strong>really is</strong></h1>
+    <p class="topic-lead">User testing is not asking users if they like your design. It is watching real people try to use it - and paying close attention to where they struggle, hesitate, and give up.</p>
+  </div>
+
+  <h3>Formative vs summative testing</h3>
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-label green">Formative testing (most common)</div>
+      <p>Used to find problems to fix. Asks: "What is confusing users? Where do they struggle? What should we improve?" Needs fewer users (5–7 is enough). Uses observation and interpretation. This is what you will use in the vast majority of real projects.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Summative testing</div>
+      <p>Used to prove something with numbers. Asks: "Is design A better than design B? Did we meet our performance target?" Needs more users (often 10–20+). Uses statistics. Less common in day-to-day UX work.</p>
+    </div>
+  </div>
+
+  <h3>What to look for during a test</h3>
+  <ul>
+    <li>Did users complete the task?</li>
+    <li>How long did it take?</li>
+    <li>Did they make errors? Did they notice and recover?</li>
+    <li><strong>Most importantly: why did things happen?</strong> Why did they fail or succeed? Why did they hesitate? Why did they misunderstand something?</li>
+  </ul>
+
+  <h3>Critical incidents</h3>
+  <p>Critical incidents are key moments during testing that explain problems - clicking the wrong button, getting stuck on a label, going down the wrong path, giving up on a task. These moments help you pinpoint exact design issues, not just measure overall success rates.</p>
+
+  <h3>What users say out loud matters</h3>
+  <p>Pay attention to verbal feedback during testing:</p>
+  <ul>
+    <li>"I'm not sure what this means"</li>
+    <li>"Where do I enter this?"</li>
+    <li>"I expected something else here"</li>
+    <li>"I don't know what to do next"</li>
+  </ul>
+  <p>These comments reveal how users think and what they expect - information that success/failure metrics alone cannot capture.</p>
+
+  <div class="callout green">
+    <div class="callout-label">Qualitative vs quantitative in testing</div>
+    <p>Task success rate, time on task, and error count are quantitative - they measure performance. User behavior, confusion points, and verbal comments are qualitative - they explain why problems happen. In real UX work, the qualitative insights are often more valuable for improving design. Numbers tell you a problem exists. Observation tells you what to fix.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(14)">← Affinity walls & analysis</button>
+    <div class="progress-bar" id="pb15"></div>
+    <button class="nav-btn" onclick="go(16)">Recruiting participants →</button>
+  </div>
+</div>
+
+<!-- ═══ T16 - RECRUITING ═══ -->
+<div class="topic" id="t16">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 17 - Usability Testing</div>
+    <h1 class="topic-title">Recruiting<br><strong>test participants</strong></h1>
+    <p class="topic-lead">User testing only works if you test with the right people. If you recruit the wrong participants, your results are misleading - no matter how well you run the sessions.</p>
+  </div>
+
+  <h3>Start with clear criteria</h3>
+  <p>Before recruiting anyone, define clearly: who will use your product, their skill level, their background or profession, their behaviors, and their attitudes. Then ask one key question: "Would these people actually use this product in real life?"</p>
+
+  <h3>Recruiting criteria types</h3>
+  <div class="three-col">
+    <div class="col-card">
+      <div class="col-label gold">Behavior-based</div>
+      <p>"Has purchased at least 2 items online in the last 3 months." Focuses on what people actually do, not just who they are.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label blue">Role-based</div>
+      <p>"Currently working as a nurse, doctor, or physician assistant." Appropriate when the product serves a specific professional context.</p>
+    </div>
+    <div class="col-card">
+      <div class="col-label green">Attitude-based</div>
+      <p>"Self-reports being concerned about online privacy." Useful when attitudes or mindsets significantly shape how people use a product.</p>
+    </div>
+  </div>
+
+  <h3>Common recruiting methods</h3>
+  <table class="tbl">
+    <thead><tr><th>Method</th><th>Best for</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>Friends, family, colleagues</td><td>Early testing, quick feedback, internal testing</td><td>Often not representative of real users</td></tr>
+      <tr><td>Proxy/network recruiting</td><td>When you lack direct access to target users</td><td>Depends heavily on your contact's network</td></tr>
+      <tr><td>Snowball recruiting</td><td>Expanding reach organically</td><td>May create non-diverse participant pool</td></tr>
+      <tr><td>Public recruiting</td><td>Reaching large, diverse audiences</td><td>Requires a screening step to filter right participants</td></tr>
+      <tr><td>Professional agencies</td><td>Large or high-stakes projects, hard-to-reach users</td><td>Expensive but most targeted</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Be flexible when needed</h3>
+  <p>In real projects, perfect recruiting is not always possible. Limited access to target users, time constraints, and budget restrictions are common. When you have to relax your criteria, document it clearly and be careful when interpreting results - findings from participants who are not perfect matches are still useful, but less generalizable to your actual user population.</p>
+
+  <div class="callout gold">
+    <div class="callout-label">The key takeaway</div>
+    <p>Good recruiting is not just logistics - it shapes your entire insight quality. The better your participants match your real users, the more reliable your design decisions will be. Never recruit for convenience alone. Always ask: would these people actually encounter this design in their real life?</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(15)">← What user testing really is</button>
+    <div class="progress-bar" id="pb16"></div>
+    <button class="nav-btn" onclick="go(17)">Designing good tasks →</button>
+  </div>
+</div>
+
+<!-- ═══ T17 - TASK DESIGN ═══ -->
+<div class="topic" id="t17">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 18 - Usability Testing</div>
+    <h1 class="topic-title">Designing<br><strong>good test tasks</strong></h1>
+    <p class="topic-lead">A task is the instruction you give users during a test. Badly written tasks teach you nothing. Well-written tasks reveal exactly how users think about the product.</p>
+  </div>
+
+  <h3>How to design good tasks - the process</h3>
+  <ol class="step-list">
+    <li><span class="step-num">1</span><div class="step-text"><strong>Start with the goal.</strong> Define: user group (who), system (what product), activity (what they are doing). Example: "Can experienced online shoppers use Amazon to buy household items?"</div></li>
+    <li><span class="step-num">2</span><div class="step-text"><strong>Brainstorm realistic actions.</strong> Break the activity into realistic user behaviors - comparing products, searching for items, adding to cart, checking shipping.</div></li>
+    <li><span class="step-num">3</span><div class="step-text"><strong>Choose representative tasks.</strong> Avoid repetition. Cover key system features. Keep the full test to roughly 30–45 minutes.</div></li>
+    <li><span class="step-num">4</span><div class="step-text"><strong>Make tasks realistic with context.</strong> Bad: "Choose a lamp." Better: "Choose a bedside reading lamp for your bedroom." Real users have context and purpose - your tasks should reflect that.</div></li>
+    <li><span class="step-num">5</span><div class="step-text"><strong>Make tasks verifiable.</strong> A good task has clear success criteria and an objective outcome. Example criteria: price limit, required features, material type. This lets you clearly judge whether the user succeeded or failed.</div></li>
+  </ol>
+
+  <h3>The most important rule: do not use interface terms</h3>
+  <div class="do-dont">
+    <div class="dont-card">
+      <div class="dont-label">Leading the user - wrong</div>
+      <p>"Put items in your shopping cart and use standard shipping." You have told them what the interface calls things. This measures whether they can follow instructions, not whether they can use the product.</p>
+    </div>
+    <div class="do-card">
+      <div class="do-label">Scenario-based - correct</div>
+      <p>"Choose three books and make sure they arrive by next Wednesday." Now you see whether users can figure out the path themselves - which is the point.</p>
+    </div>
+  </div>
+
+  <h3>Task ordering matters</h3>
+  <p>Start with easier tasks and end with harder ones. This helps users build confidence and relax before encountering the complex flows where the most important learning happens. A nervous participant who starts with a hard task will produce unreliable data.</p>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(16)">← Recruiting participants</button>
+    <div class="progress-bar" id="pb17"></div>
+    <button class="nav-btn" onclick="go(18)">Think-aloud protocol →</button>
+  </div>
+</div>
+
+<!-- ═══ T18 - THINK ALOUD ═══ -->
+<div class="topic" id="t18">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 19 - Usability Testing</div>
+    <h1 class="topic-title">Think-aloud<br><strong>protocol</strong></h1>
+    <p class="topic-lead">The single most useful technique in usability testing. When users narrate their thoughts while working, you can hear exactly where their mental model diverges from what the design intends.</p>
+  </div>
+
+  <h3>What it is</h3>
+  <p>Users speak their thoughts out loud while completing tasks. They describe: what they are looking for, what they expect to happen, why they make decisions, and how they interpret the system's feedback. This makes the invisible visible - you stop guessing about why something happened and you hear it directly.</p>
+
+  <h3>Why it is so useful</h3>
+  <ul>
+    <li>You can understand what users notice - and what they miss</li>
+    <li>You can hear how they interpret UI elements, not just whether they click them correctly</li>
+    <li>You understand why they succeed or fail, not just that they did</li>
+    <li>You capture emotional reactions - confusion, frustration, delight - that behavioral data alone cannot show</li>
+  </ul>
+
+  <div class="callout blue">
+    <div class="callout-label">A concrete example of what think-aloud reveals</div>
+    <p>A user might ignore a correct button because it "looks like a link, not an action." Without think-aloud, you see the hesitation but not the reason. With think-aloud, you hear the interpretation - and you know exactly what to fix: the button's visual treatment, not its position or label.</p>
+  </div>
+
+  <h3>How to run it</h3>
+  <ul>
+    <li>Instruct participants at the start: "Please tell me what you're thinking as you complete each task."</li>
+    <li>If they go quiet, use a neutral prompt: "What are you thinking right now?"</li>
+    <li>Do not answer their questions during the test - if they ask "Is this right?", say "What would you do in real life?" or "What do you think?"</li>
+    <li>Do not react in a way that signals whether they are on the right track</li>
+  </ul>
+
+  <h3>Downsides to be aware of</h3>
+  <ul>
+    <li>Think-aloud slows down task completion - users take longer than they normally would</li>
+    <li>Behavior may be slightly less natural because users are narrating</li>
+    <li>Some users forget to keep talking and need gentle reminders</li>
+  </ul>
+  <p>Despite these limitations, think-aloud produces far richer data than silent observation alone. It is the standard for formative usability testing for good reason.</p>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you get participants to keep talking during a think-aloud session?"</div>
+      <div class="iq-hint">Explain the technique at the start. Practice it with a simple warm-up task before the real test begins. Use neutral prompts - "What are you thinking?" or "What are you looking for?" - when they go quiet. Never answer their questions directly, but always acknowledge that you heard them. The goal is to maintain the narration without influencing where they go.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(17)">← Designing good tasks</button>
+    <div class="progress-bar" id="pb18"></div>
+    <button class="nav-btn" onclick="go(19)">Moderating & questionnaires →</button>
+  </div>
+</div>
+
+<!-- ═══ T19 - MODERATING & QUESTIONNAIRES ═══ -->
+<div class="topic" id="t19">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 20 - Usability Testing</div>
+    <h1 class="topic-title">Moderating &<br><strong>questionnaires</strong></h1>
+    <p class="topic-lead">The moderator's role is to create a comfortable, neutral environment where participants can behave naturally and share honestly. Questionnaires add quantitative data that complements what you observe.</p>
+  </div>
+
+  <h3>Moderating - the key principles</h3>
+  <div class="card">
+    <div class="card-title">Make participants feel comfortable</div>
+    <p>Be friendly and enthusiastic. Explain roles clearly: you are the facilitator. They are evaluating the system - they are not being tested. Participation is voluntary and they can stop anytime. There is no right or wrong way to perform - you are testing the design, not the person.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">Informed consent</div>
+    <p>Always explain: the purpose of the study, what will happen during the session, how the data will be used, confidentiality protections, and the right to withdraw at any time. This is both an ethical requirement and a practical one - participants who feel informed and respected give better data.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">During tasks - stay neutral</div>
+    <p>Set the rule clearly: participants decide when a task is complete. You do not provide hints or help during tasks. If they ask whether they are doing it right, redirect without confirming: "What would you do in real life?"</p>
+  </div>
+
+  <h3>Questionnaires in usability testing</h3>
+  <p>Questionnaires collect quantifiable data about users' experiences. They complement observation but cannot replace it - they cannot ask follow-up questions, clarify misunderstandings, or explain why users feel a certain way.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Type</th><th>Purpose</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Pre-test questionnaire</td><td>Collect demographics, expertise, behavior patterns</td><td>Must be very short. Only include variables you will actually use to interpret results.</td></tr>
+      <tr><td>Post-test questionnaire</td><td>Measure perceived usability, usefulness, satisfaction</td><td>Most common. Prefer closed-ended questions (Likert scales) over free text.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The SUS (System Usability Scale)</h3>
+  <p>The most widely used usability questionnaire. 10 statements rated on an agreement scale. Mix of positive and negative wording. Produces a score from 0–100.</p>
+  <ul>
+    <li>~68 = average usability</li>
+    <li>Below 50 = serious usability problems</li>
+    <li>Above 80 = strong usability</li>
+  </ul>
+
+  <div class="callout red">
+    <div class="callout-label">Critical insight about questionnaire data</div>
+    <p>SUS measures perceived usability - not actual task success. These are different things. Users can perform badly and still feel fine. Users can perform well and still feel frustrated. Always combine questionnaire scores with behavioral observation. Never treat a high SUS score as proof that the product works well.</p>
+  </div>
+
+  <h3>Biases to watch for in interviews and questionnaires</h3>
+  <ul>
+    <li><strong>Demand characteristics</strong> - participants try to please the researcher and say what they think is expected</li>
+    <li><strong>Acquiescence bias</strong> - a tendency to agree with statements regardless of true opinion</li>
+    <li><strong>Confirmation bias</strong> - the researcher sees what they expected to see</li>
+  </ul>
+  <p>Reduce these by: asking for honest feedback explicitly, staying neutral in your reactions, and having someone else analyze the data where possible.</p>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(18)">← Think-aloud protocol</button>
+    <div class="progress-bar" id="pb19"></div>
+    <button class="nav-btn" onclick="go(20)">Recording & logging sessions →</button>
+  </div>
+</div>
+
+<!-- ═══ T20 - RECORDING & LOGGING ═══ -->
+<div class="topic" id="t20">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 21 - Usability Testing</div>
+    <h1 class="topic-title">Recording &<br><strong>logging sessions</strong></h1>
+    <p class="topic-lead">Recordings are your evidence. Logs are your map to the evidence. Without both, analysis becomes guesswork from fading memories.</p>
+  </div>
+
+  <h3>Why you must record sessions</h3>
+  <p>It is impossible to fully observe, moderate, and take detailed notes simultaneously. Recording means you can review moments you missed during facilitation. It provides evidence for findings - a video clip of a user struggling is more persuasive to stakeholders than any written report. A typical session setup includes: screen recording (the main interaction), face camera (user reactions), and audio (think-aloud comments).</p>
+
+  <h3>Why you still take notes even with recording</h3>
+  <p>Reviewing video is very time-consuming - 1 hour of video typically takes 2–4 hours to analyze properly. Good notes let you jump directly to the important moments. Notes also capture things recordings miss: facial expressions, body language, environmental factors, and the overall tone of the session.</p>
+
+  <h3>Logging sheets - the most underused tool in testing</h3>
+  <p>A logging sheet is a structured note-taking system that creates a timestamped index into your recording. A good logging sheet includes:</p>
+  <ul>
+    <li><strong>Time stamps</strong> - so you can find the moment in the video instantly</li>
+    <li><strong>Screen / task step</strong> - which task or part of the interface the user was on</li>
+    <li><strong>Event type</strong> - a shorthand code: CU = user comment, E = error, C! = critical incident</li>
+    <li><strong>Brief notes</strong> - a few words describing what happened</li>
+  </ul>
+
+  <h3>Team roles in a testing session</h3>
+  <table class="tbl">
+    <thead><tr><th>Role</th><th>Responsibilities</th></tr></thead>
+    <tbody>
+      <tr><td>Moderator</td><td>Guides the participant, gives tasks, maintains neutrality</td></tr>
+      <tr><td>Observer / logger</td><td>Takes structured notes with timestamps - does not interact with participant</td></tr>
+      <tr><td>Technical support</td><td>Manages recording setup, resets the system between sessions</td></tr>
+      <tr><td>Observers (optional)</td><td>Designers, PMs, stakeholders watching from a separate room or video feed</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <div class="callout-label">On the testing environment</div>
+    <p>The best environment is private, quiet, and distraction-free. A meeting room, office, or home works well for most tests. Formal usability labs with one-way mirrors and advanced recording equipment are expensive and only necessary when you need multiple live observers or specialized equipment like eye tracking. Do not let the absence of a lab stop you from testing.</p>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(19)">← Moderating & questionnaires</button>
+    <div class="progress-bar" id="pb20"></div>
+    <button class="nav-btn" onclick="go(21)">Analysis & reporting →</button>
+  </div>
+</div>
+
+<!-- ═══ T21 - ANALYSIS & REPORTING ═══ -->
+<div class="topic" id="t21">
+  <div class="topic-hero">
+    <div class="topic-tag">Topic 22 - Usability Testing</div>
+    <h1 class="topic-title">Analysis<br><strong>& reporting</strong></h1>
+    <p class="topic-lead">Testing produces raw data. Analysis transforms that data into findings. Reporting communicates those findings in a way the team can actually act on. All three steps must happen for testing to have any value.</p>
+  </div>
+
+  <h3>What data you analyze</h3>
+  <ul>
+    <li>Task success and failure rates</li>
+    <li>Error counts and types</li>
+    <li>Task completion time</li>
+    <li>Questionnaire scores (e.g., SUS)</li>
+    <li>Think-aloud comments and verbal reactions</li>
+    <li><strong>Critical incidents</strong> - the most important category</li>
+  </ul>
+
+  <h3>Finding patterns</h3>
+  <p>Look for problems that appeared across multiple participants. A problem that one user had is interesting. A problem that 3 out of 5 users had is a finding. Combine similar issues into themes. The goal is to identify the patterns - not to report every individual observation from every session.</p>
+
+  <h3>Root cause analysis</h3>
+  <p>For each significant issue, ask: Why did it happen? What design caused it? Which usability principle was violated? Are multiple different surface issues caused by the same underlying root problem? Fixing root causes is more efficient than fixing symptoms.</p>
+
+  <h3>Severity rating</h3>
+  <p>Rate every finding by severity so the team knows what to prioritize:</p>
+  <ul>
+    <li><strong>Severity 4 - Critical:</strong> Prevents task completion. Fix before launch.</li>
+    <li><strong>Severity 3 - Serious:</strong> Causes significant difficulty or errors. High priority.</li>
+    <li><strong>Severity 2 - Moderate:</strong> Causes friction but users can work around it. Plan for next iteration.</li>
+    <li><strong>Severity 1 - Minor:</strong> Small inconvenience noticed by careful users. Backlog.</li>
+  </ul>
+
+  <h3>What a good finding looks like</h3>
+  <div class="card">
+    <div class="card-title">Each finding should include all five of these</div>
+    <p><strong>1. Clear description</strong> - exactly what the problem is and where it occurs.<br><br>
+    <strong>2. Evidence</strong> - a video timestamp, a direct quote, or quantitative data showing it happened.<br><br>
+    <strong>3. Impact</strong> - what happened to users as a result: errors, failure, frustration, abandonment.<br><br>
+    <strong>4. Severity rating</strong> - how critical is it to fix and when.<br><br>
+    <strong>5. Recommended fix</strong> - a specific, actionable design recommendation. Not "improve clarity" - "replace the label Save Draft with Save and Continue Later to clarify that clicking this does not submit the form."</p>
+  </div>
+
+  <h3>Reporting for different audiences</h3>
+  <table class="tbl">
+    <thead><tr><th>Audience</th><th>Format</th></tr></thead>
+    <tbody>
+      <tr><td>Personal project</td><td>Simple prioritized list of findings</td></tr>
+      <tr><td>Your immediate team</td><td>Structured findings document with video clips</td></tr>
+      <tr><td>Stakeholders / clients</td><td>Formal report with methodology, key findings, severity ratings, and recommendations</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout gold">
+    <div class="callout-label">The most important thing about reporting</div>
+    <p>Findings that do not get acted on have zero value. The format of the report should be designed for the team that needs to act on it - not for comprehensiveness or to prove the research was thorough. A 2-page summary with 5 video clips is more likely to produce action than a 40-slide findings deck that nobody reads. Design the report the same way you design a product: for its audience, not for yourself.</p>
+  </div>
+
+  <div class="iq-section">
+    <div class="iq-header"><span class="iq-icon">💬</span><span class="iq-title">Interview questions on this topic</span></div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you present usability findings to stakeholders who are resistant to making changes?"</div>
+      <div class="iq-hint">Show video clips before explaining findings - watching a real user struggle is more persuasive than any report. Separate must-fix-before-launch from lower-priority findings. Use severity ratings so stakeholders understand the stakes. Frame findings in terms of business impact: "This issue is causing 40% of users to fail this task, which means support volume and abandonment." Prioritized, evidenced, and business-framed findings are much harder to dismiss.</div>
+    </div>
+    <div class="iq-block">
+      <div class="iq-q">"How do you decide which findings are most important to address first?"</div>
+      <div class="iq-hint">Severity rating based on two factors: how many participants experienced the issue, and how severely it affected their ability to complete the task. Critical issues (prevent task completion) get fixed before launch regardless of development cost. Serious issues get prioritized in the current sprint. Moderate and minor issues go into the backlog. Never present unranked findings - they produce overwhelm and inaction.</div>
+    </div>
+  </div>
+
+  <div class="topic-nav">
+    <button class="nav-btn" onclick="go(20)">← Recording & logging</button>
+    <div class="progress-bar" id="pb21"></div>
+    <button class="nav-btn" disabled>End of guide</button>
+  </div>
+</div>
+
+</div><!-- .content -->
+</main>
+</div><!-- .shell -->
+
+<script>
+const TOTAL = 22;
+let current = 0;
+
+function go(n) {
+  document.querySelectorAll('.topic').forEach((t,i) => t.classList.toggle('active', i === n));
+  document.querySelectorAll('.nav-item').forEach((item,i) => item.classList.toggle('active', i === n));
+  current = n;
+  buildProgress();
+  window.scrollTo(0,0);
+  document.querySelector('.main').scrollTo(0,0);
+}
+
+function buildProgress() {
+  for (let i = 0; i < TOTAL; i++) {
+    const pb = document.getElementById('pb' + i);
+    if (!pb) continue;
+    pb.innerHTML = '';
+    // Show mini dots around current position
+    const start = Math.max(0, current - 5);
+    const end = Math.min(TOTAL - 1, current + 5);
+    for (let j = start; j <= end; j++) {
+      const dot = document.createElement('div');
+      dot.className = 'progress-dot' + (j === current ? ' active' : '');
+      pb.appendChild(dot);
+    }
+  }
+}
+
+buildProgress();
+</script>
+</body>
+</html>
